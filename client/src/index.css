@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FAF6F0;
+  --color-paper: #FFFDF9;
+  --color-sand: #F1EAE0;
+  --color-sand-deep: #E5DACB;
+  --color-espresso: #3E2D23;
+  --color-cocoa: #544135;
+  --color-muted: #786355;
+  --color-earth: #8B5E3C;
+  --color-earth-dark: #6F482B;
+  --color-terracotta-soft: #E6B89C;
+  --color-sage: #546B4D;
+  --color-urgent: #9E3E33;
+
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --shadow-sanctuary-sm: 0 1px 2px rgba(62, 45, 35, 0.04), 0 4px 12px -6px rgba(62, 45, 35, 0.06);
+  --shadow-sanctuary-md: 0 2px 6px rgba(62, 45, 35, 0.05), 0 14px 32px -16px rgba(62, 45, 35, 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF6F0;
+    color: #3E2D23;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-optical-sizing: auto;
+  }
+
+  /* Consistent accessible focus rings across all interactive elements */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #8B5E3C;
+    outline-offset: 2px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="tel"],
+  input[type="search"],
+  select,
+  textarea {
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="password"]:focus,
+  input[type="tel"]:focus,
+  input[type="search"]:focus,
+  select:focus,
+  textarea:focus {
+    border-color: #8B5E3C;
+    box-shadow: 0 0 0 3px rgba(139, 94, 60, 0.14);
+    outline: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sanctuary-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5DACB;
+  box-shadow: var(--shadow-sanctuary-sm);
+}
+
+.sanctuary-card-elevated {
+  background-color: #FFFDF9;
+  border: 1px solid #E5DACB;
+  box-shadow: var(--shadow-sanctuary-md);
+}
+
+.leaflet-container {
+  font-family: inherit;
+  border-radius: 1rem;
+  z-index: 10;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
