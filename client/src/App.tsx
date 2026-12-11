@@ -32,7 +32,7 @@ import { ContactFeedbackPage } from "./pages/ContactFeedbackPage";
 export const App: React.FC = () => (
   <I18nProvider>
     <AuthProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Layout>
           <Routes>
             {/* All 24 Required Pages */}
